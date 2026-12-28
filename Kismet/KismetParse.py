@@ -349,7 +349,7 @@ def sort_devices_to_files(
             "Wi-Fi Device",
             "Wi-Fi Bridged",
         ]:
-            if mac and device.get("kismet.device.base.manuf") != "Unknown":
+            if mac and (device.get("kismet.device.base.manuf") != "Randomized") and (device.get("kismet.device.base.manuf") != "Unknown"):
                 client_macs.append(mac)
                 device_extracted = True
 
