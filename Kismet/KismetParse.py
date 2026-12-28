@@ -322,6 +322,7 @@ def sort_devices_to_files(
 
     for device in devices_list:
         dev_type = device.get("kismet.device.base.type")
+        dev_type2 = device.get("kismet.device.base.simple_type")
         mac = device.get("kismet.device.base.macaddr")
         device_key = device.get("kismet.device.base.key")
         device_extracted = False
@@ -333,11 +334,10 @@ def sort_devices_to_files(
                 device_extracted = True
 
         # Handle Bluetooth Low Energy devices
-        if dev_type == "BTLE":
+        if dev_type2 == "BTLE":
             if mac and (
-                device.get("kismet.device.base.macaddr")
-                != device.get("kismet.device.base.commonname")
-                or device.get("kismet.device.base.manuf") != "Unknown"
+                (device.get("kismet.device.base.name") != "")
+                or (device.get("btle.device").get("btle.device.random_address_type") == "static")
             ):
                 btle_macs.append(mac)
                 device_extracted = True
